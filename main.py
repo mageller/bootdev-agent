@@ -9,11 +9,17 @@ api_key = os.environ.get("OPENROUTER_API_KEY")
 parser = argparse.ArgumentParser(description="Chatbot")
 parser.add_argument("user_prompt", type=str, help="User prompt")
 args = parser.parse_args()
+messages = []
 
 def main():
     if api_key is None:
         raise RuntimeError("unable to find api key")
 
+    messages.append({
+        "role": "user",
+        "content": args.user_prompt
+    })
+    
     client = OpenAI(
         base_url="https://openrouter.ai/api/v1",
         api_key=api_key,
@@ -21,12 +27,7 @@ def main():
 
     response = client.chat.completions.create(
         model="openrouter/free",
-        messages=[
-            {
-                "role": "user",
-                "content": args.user_prompt
-            }
-        ]
+        messages=messages,
     )
     prompt_tokens = response.usage.prompt_tokens
     completion_tokens = response.usage.completion_tokens
