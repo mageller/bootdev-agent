@@ -49,3 +49,28 @@ def run_python_file(
     except Exception as e:
         info_str += f'Error: {e}\n'
         return info_str
+
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Execute Python files with the optional arguments in a specified directory relative to the working directory",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the file, relative to the working directory",
+                },
+                "args": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Optional list of string arguments to pass to the python file"
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
+}
