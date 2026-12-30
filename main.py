@@ -28,6 +28,13 @@ def main():
         api_key=api_key,
     )
 
+    for _ in range(20):
+        if not call_model(messages, client):
+            break
+
+
+
+def call_model(messages, client):
     response = client.chat.completions.create(
         model="openrouter/free",
         tools=available_functions,
@@ -46,15 +53,24 @@ def main():
     print(response.choices[0].message.content)
 
     message = response.choices[0].message
+    messages.append(message)
+
+    if not message.tool_calls:
+        return False
+
     for tool_call in message.tool_calls:
         # function_args = json.loads(tool_call.function.arguments or "{}")
         # print(f"Calling function: {tool_call.function.name}({function_args})")
         result_message = call_function(tool_call, args.verbose)
+        messages.append(result_message)
         if result_message["content"]:
             if args.verbose:
                 print(f"-> {result_message['content']}")
         else:
             raise Exception("Error: no content returned")
+
+    return True
+
 
 
 if __name__ == "__main__":
