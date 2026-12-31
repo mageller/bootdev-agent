@@ -47,8 +47,7 @@ def run_python_file(
         return command_result
         
     except Exception as e:
-        info_str += f'Error: {e}\n'
-        return info_str
+        return f'Error: {e}\n' 
 
 schema_run_python_file = {
     "type": "function",
